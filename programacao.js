@@ -1,4 +1,10 @@
-// Para acrescentar uma mensagem: envie o MP3 ao mesmo repositório e adicione uma entrada à lista.
+
 window.PROGRAMACAO = [
+  { titulo: 'Vinheta de apresentação', autor: 'Rádio Nossa Voz', arquivo: 'vinheta-apresentacao.mp3' },
+  { titulo: 'Reunião de domingo - 06/12/2026', autor: 'Bp. Renato Suhett', arquivo: 'reuniao-domingo-2026-12-06.mp3' },
+  { titulo: 'Vinheta - Momento musical', autor: 'Rádio Nossa Voz', arquivo: 'vinheta-momento-musical.mp3' },
+  { titulo: 'Felicidade', autor: 'Bp. Renato Suhett', arquivo: 'felicidade-renato-suhett.mp3' },
+  { titulo: 'A Resposta', autor: 'Bp. Renato Suhett', arquivo: 'a-resposta-renato-suhett.mp3' },
+  { titulo: 'Meu Jesus', autor: 'Bp. Gerson Cardozo', arquivo: 'meu-jesus-gerson-cardozo.mp3' },
   { titulo: 'Epístola aos Hebreus (01)', autor: 'Bp. Renato Suhett', arquivo: 'hebreus-01.mp3' }
 ];
