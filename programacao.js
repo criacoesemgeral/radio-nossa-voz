@@ -6,5 +6,7 @@ window.PROGRAMACAO = [
   { titulo: 'Felicidade', autor: 'Bp. Renato Suhett', arquivo: 'felicidade-renato-suhett.mp3' },
   { titulo: 'A Resposta', autor: 'Bp. Renato Suhett', arquivo: 'a-resposta-renato-suhett.mp3' },
   { titulo: 'Meu Jesus', autor: 'Bp. Gerson Cardozo', arquivo: 'meu-jesus-gerson-cardozo.mp3' },
-  { titulo: 'Epístola aos Hebreus (01)', autor: 'Bp. Renato Suhett', arquivo: 'hebreus-01.mp3' }
+  { titulo: 'Epístola aos Hebreus (01)', autor: 'Bp. Renato Suhett', arquivo: 'hebreus-01.mp3' },
+  { titulo: 'Vinheta - Momentos de Reflexão', autor: 'Rádio Nossa Voz', arquivo: 'vinheta-momentos-de-reflexao.mp3' },
+  { titulo: 'Você é Livre ou Escravo?', autor: 'Bp. Renato Suhett', arquivo: 'voce-e-livre-ou-escravo-renato-suhett.mp3' }
 ];
