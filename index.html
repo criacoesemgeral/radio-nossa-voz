@@ -30,6 +30,8 @@
 #ouvinte-area .ouvinte-send:hover{background:#f8dfa9}
 #ouvinte-area .ouvinte-note{font-size:.78rem;line-height:1.55;margin:8px 0 0}
 #ouvinte-area .ouvinte-note a{color:var(--gold)}
+#ouvinte-area details.ouvinte-note summary{color:var(--gold);cursor:pointer}
+#ouvinte-area #ouvinte-aviso:empty{display:none}
 #ouvinte-area .mural-item{border:1px solid var(--line);border-radius:10px;background:#142238;padding:15px;margin:12px 0 0;overflow-wrap:anywhere}
 #ouvinte-area .mural-item strong{display:block;color:var(--gold);margin-bottom:5px}
 #ouvinte-area .mural-item p{color:var(--fg);margin:0;white-space:pre-wrap}
@@ -42,32 +44,31 @@
 <section id="ouvinte-area" aria-label="Participação dos ouvintes">
   <section class="panel ouvinte-card" aria-labelledby="ouvinte-titulo">
     <h2 id="ouvinte-titulo">💬 ESPAÇO DO OUVINTE</h2>
-    <p>Sua opinião é muito importante para nós! Deixe seu comentário ou sugestão sobre a programação da Rádio Nossa Voz.</p>
+    <p>Que bom ter você conosco! Deixe seu comentário ou sugestão sobre a programação. 💙</p>
     <form id="ouvinte-form" action="https://formspree.io/f/xnpvplpn" method="POST" target="_blank" rel="noopener" aria-describedby="ouvinte-privacidade">
       <label for="ouvinte-nome">Nome ou apelido (opcional)</label>
       <input id="ouvinte-nome" name="nome" type="text" maxlength="60" placeholder="Como podemos chamar você?" autocomplete="off">
-      <label for="ouvinte-assunto">Assunto</label>
-      <select id="ouvinte-assunto" name="assunto"><option>Comentário sobre a programação</option><option>Sugestão para a programação</option></select>
+      <input type="hidden" name="assunto" value="Comentário ou sugestão sobre a programação">
       <label for="ouvinte-msg">Sua mensagem</label>
       <textarea id="ouvinte-msg" name="message" required maxlength="600" placeholder="Escreva aqui seu comentário ou sugestão..."></textarea>
       <div class="ouvinte-emojis" aria-label="Inserir emojis" hidden>
         <button type="button" aria-label="Inserir sorriso">😊</button><button type="button" aria-label="Inserir coração">❤️</button><button type="button" aria-label="Inserir mãos juntas">🙏</button><button type="button" aria-label="Inserir aplausos">👏</button><button type="button" aria-label="Inserir mãos levantadas">🙌</button><button type="button" aria-label="Inserir notas musicais">🎶</button><button type="button" aria-label="Inserir polegar positivo">👍</button><button type="button" aria-label="Inserir coração azul">💙</button><button type="button" aria-label="Inserir pomba">🕊️</button><button type="button" aria-label="Inserir brilho">✨</button>
       </div>
-      <p class="ouvinte-note">Até 600 caracteres. Não envie links, pedidos de oração, dados de saúde, informações religiosas pessoais, documentos, dados bancários ou outras informações pessoais sensíveis. Envie apenas sua opinião sobre a programação.</p>
-      <label class="ouvinte-consent"><input type="checkbox" name="autorizacao_publicacao" value="Sim"><span>Autorizo a publicação do meu comentário e do nome ou apelido informado (se houver) no Mural dos Ouvintes, após aprovação. Se não marcar, a mensagem permanecerá privada.</span></label>
-      <label class="ouvinte-consent"><input type="checkbox" name="ciencia_privacidade" value="Sim" required><span>Li o aviso de privacidade abaixo e concordo com o envio para análise.</span></label>
+      <p class="ouvinte-note">Não envie links, pedidos de oração ou dados pessoais sensíveis.</p>
+      <label class="ouvinte-consent"><input type="checkbox" name="autorizacao_publicacao" value="Sim"><span>Autorizo a publicação da mensagem e do nome ou apelido, após aprovação (opcional).</span></label>
+      <p id="ouvinte-privacidade" class="ouvinte-note">Envio privado via Formspree para análise da rádio. Sem autorização, não publicaremos sua mensagem.</p>
+      <details class="ouvinte-note"><summary>Privacidade e condições de envio</summary><p class="ouvinte-note">O Formspree encaminha e armazena as mensagens para a administração da rádio e pode processar dados fora do Brasil. Não envie informações de saúde, convicções religiosas pessoais, documentos, dados bancários ou outros dados sensíveis. Consulte a <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">política de privacidade do Formspree</a>. Para solicitar a retirada de uma publicação, utilize este formulário sem informar dados sensíveis. A confirmação do envio pode abrir em outra aba para preservar a reprodução.</p></details>
       <div class="ouvinte-hp" aria-hidden="true"><label>Não preencher<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
       <button class="ouvinte-send" type="submit">ENVIAR MENSAGEM</button>
-      <p id="ouvinte-aviso" role="status" aria-live="polite" class="ouvinte-note">A confirmação de envio e a verificação antirrobô poderão abrir em outra aba, sem interromper o player desta página.</p>
-      <p id="ouvinte-privacidade" class="ouvinte-note">As mensagens são encaminhadas pelo Formspree à administração da rádio para análise; não são publicadas automaticamente. O serviço pode processar os dados fora do Brasil. Consulte a <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">política de privacidade do Formspree</a>. Para solicitar a retirada de uma publicação, utilize o formulário sem informar dados sensíveis.</p>
+      <p id="ouvinte-aviso" role="status" aria-live="polite" class="ouvinte-note"></p>
     </form>
   </section>
   <section class="panel ouvinte-card" aria-labelledby="mural-titulo">
     <h2 id="mural-titulo">💙 MURAL DOS OUVINTES</h2>
-    <p>Um espaço dedicado à participação dos nossos ouvintes. Somente comentários autorizados e previamente aprovados pela administração serão exibidos aqui.</p>
+    <p>Comentários dos ouvintes, publicados com autorização e aprovação prévia.</p>
     <div id="mural-publicacoes">
       <!-- MURAL: inserir somente mensagens aprovadas, como texto HTML escapado, sem links, dados sensíveis ou código de terceiros. Remover o aviso inicial ao publicar a primeira mensagem. Nunca colar HTML recebido de ouvintes. -->
-      <div class="mural-vazio">Em breve, os primeiros comentários aprovados aparecerão aqui. Obrigado por sua audiência!</div>
+      <div class="mural-vazio">Seja um dos primeiros a participar! 💙</div>
     </div>
   </section>
 </section>
@@ -99,7 +100,7 @@
   msg.addEventListener('input',validar);nome.addEventListener('input',validar);
   form.addEventListener('submit',e=>{
     validar();if(!form.reportValidity()){e.preventDefault();return;}
-    aviso.textContent='Conclua a verificação e confira o resultado na aba do Formspree. Envie apenas uma vez. O player permanece nesta página.';
+    aviso.textContent='Confira a confirmação na outra aba. Envie apenas uma vez.';
   });
 })();
 </script>
