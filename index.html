@@ -11,8 +11,66 @@
 <meta property="og:image:type" content="image/jpeg">
 <style>
 :root{color-scheme:dark;--bg:#101a2a;--panel:#1b2a40;--gold:#edcb8c;--fg:#f3f5fa;--muted:#b9c6d9;--line:#3b4a60}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--fg);background:radial-gradient(ellipse at 65% 0,#29394b 0,transparent 58%),var(--bg);line-height:1.5}main{max-width:1050px;margin:auto;padding:30px 24px 24px}header{text-align:center;padding:14px 0 28px;border-bottom:1px solid var(--line)}.radio-icon{width:48px;height:48px;margin:0 auto 8px;color:var(--gold)}h1{font-size:clamp(2rem,5.1vw,3.8rem);letter-spacing:.045em;line-height:1.08;margin:0;color:var(--gold);font-weight:850}header p{margin:12px 0 0;font-size:clamp(.8rem,1.7vw,1.04rem);font-weight:650;letter-spacing:.065em}header .ministry{color:var(--gold);margin:5px 0 0;font-size:.87rem}.layout{display:grid;grid-template-columns:minmax(285px,.88fr) minmax(0,1.12fr);gap:24px;margin:28px 0;align-items:start}.panel{background:linear-gradient(150deg,#22334a,#17253a);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 14px 45px #0003}.eyebrow{color:var(--gold);font-size:.78rem;letter-spacing:.14em;font-weight:750;margin:0 0 12px}.status{font-size:.85rem;color:var(--muted);margin:0 0 5px}.title{font-size:1.65rem;line-height:1.2;margin:0 0 8px}.artist{margin:0 0 20px;color:var(--muted)}audio{display:block;width:100%;height:54px;color-scheme:light}#notice{min-height:1.5em;font-size:.82rem;color:var(--muted);margin:10px 0 12px}.controls{display:flex;gap:10px;margin:8px 0 18px}button{font:inherit;cursor:pointer}.controls button{flex:1;background:#142238;color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:9px 5px;font-size:.85rem}.controls button:disabled{opacity:.43;cursor:default}.controls button:not(:disabled):hover{border-color:var(--gold)}.list-title{border-top:1px solid var(--line);padding-top:18px;color:var(--gold);font-size:.78rem;letter-spacing:.12em;font-weight:750;margin:0 0 9px}#playlist{display:grid;gap:8px}.track{width:100%;text-align:left;background:#142238;border:1px solid var(--line);color:var(--fg);padding:12px;border-radius:10px;display:flex;align-items:center;gap:12px}.track[aria-current=true]{border-color:var(--gold);background:#2c3542}.track:focus-visible,.controls button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.num{color:var(--gold);font-weight:700;font-size:.9rem}.track-name{font-weight:650;display:block;font-size:.95rem}.track-artist{display:block;color:var(--muted);font-size:.8rem}.footnote{color:var(--muted);font-size:.78rem;margin:17px 0 0}.portrait{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#152235;box-shadow:0 14px 45px #0003}.portrait img{display:block;width:100%;height:auto}.portrait figcaption{padding:13px 16px;text-align:center;font-size:.8rem;color:var(--muted)}.portrait strong{display:block;color:var(--gold);font-size:1.04rem;margin-bottom:3px}footer{text-align:center;border-top:1px solid var(--line);padding:25px 8px 8px}footer h2{color:var(--gold);margin:0 0 7px;font-size:1.6rem;letter-spacing:.05em}footer address{font-style:normal;font-size:.95rem;line-height:1.65}.times{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:8px 0 16px}.times span{border:1px solid #877350;border-radius:8px;color:var(--gold);padding:6px 15px;font-weight:700}footer .meeting{font-size:.83rem;font-weight:700;letter-spacing:.06em;color:var(--muted);margin:17px 0 4px}.small{font-size:.76rem;color:var(--muted);margin:16px 0 0}@media(max-width:700px){main{padding:18px 14px}.layout{grid-template-columns:1fr;gap:15px;margin:19px 0}.panel{padding:20px}.portrait{max-width:500px;width:100%;justify-self:center}header{padding-bottom:19px}}
-</style></head><body><main><header><svg class="radio-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="17" width="38" height="25" rx="5"/><path d="m9 17 29-12M25 26h12M25 33h12"/><circle cx="15" cy="29" r="5"/></svg><h1>RÁDIO NOSSA VOZ</h1><p>A EMISSORA OFICIAL DA IGREJA AMOR E FÉ</p><p class="ministry">MINISTÉRIO BP. RENATO SUHETT</p></header>
+</style><style id="ouvinte-estilo">
+#ouvinte-area{margin:28px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+#ouvinte-area .ouvinte-card{min-width:0;height:auto}
+#ouvinte-area h2{color:var(--gold);font-size:clamp(1.15rem,2.4vw,1.5rem);letter-spacing:.045em;margin:0 0 8px;line-height:1.3}
+#ouvinte-area p{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+#ouvinte-area label{display:block;font-size:.88rem;font-weight:650;margin:12px 0 5px}
+#ouvinte-area input[type=text],#ouvinte-area select,#ouvinte-area textarea{font:inherit;font-size:.95rem;width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#142238;color:var(--fg)}
+#ouvinte-area textarea{min-height:118px;resize:vertical}
+#ouvinte-area :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#ouvinte-area .ouvinte-emojis{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+#ouvinte-area .ouvinte-emojis[hidden]{display:none}
+#ouvinte-area .ouvinte-emojis button{border:1px solid var(--line);background:#142238;color:var(--fg);border-radius:8px;min-width:42px;min-height:42px;font-size:1.25rem;padding:4px}
+#ouvinte-area .ouvinte-emojis button:hover{border-color:var(--gold)}
+#ouvinte-area .ouvinte-consent{display:flex;gap:9px;align-items:flex-start;font-weight:400;font-size:.84rem;color:var(--muted);line-height:1.5}
+#ouvinte-area .ouvinte-consent input{margin:4px 0 0;accent-color:var(--gold);flex-shrink:0}
+#ouvinte-area .ouvinte-send{width:100%;background:var(--gold);color:#142238;font-weight:800;letter-spacing:.035em;border:0;border-radius:9px;padding:12px;margin:12px 0 8px}
+#ouvinte-area .ouvinte-send:hover{background:#f8dfa9}
+#ouvinte-area .ouvinte-note{font-size:.78rem;line-height:1.55;margin:8px 0 0}
+#ouvinte-area .ouvinte-note a{color:var(--gold)}
+#ouvinte-area .mural-item{border:1px solid var(--line);border-radius:10px;background:#142238;padding:15px;margin:12px 0 0;overflow-wrap:anywhere}
+#ouvinte-area .mural-item strong{display:block;color:var(--gold);margin-bottom:5px}
+#ouvinte-area .mural-item p{color:var(--fg);margin:0;white-space:pre-wrap}
+#ouvinte-area .mural-vazio{padding:18px 14px;border:1px dashed var(--line);border-radius:10px;text-align:center;margin:15px 0 0;color:var(--muted);font-size:.88rem}
+#ouvinte-area .ouvinte-hp{display:none}
+@media(max-width:700px){#ouvinte-area{grid-template-columns:1fr;gap:15px;margin:19px 0}}
+</style>
+</head><body><main><header><svg class="radio-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="17" width="38" height="25" rx="5"/><path d="m9 17 29-12M25 26h12M25 33h12"/><circle cx="15" cy="29" r="5"/></svg><h1>RÁDIO NOSSA VOZ</h1><p>A EMISSORA OFICIAL DA IGREJA AMOR E FÉ</p><p class="ministry">MINISTÉRIO BP. RENATO SUHETT</p></header>
 <section class="layout" aria-label="Rádio e programação"><section class="panel"><p class="eyebrow">PROGRAMAÇÃO • ACERVO</p><p class="status">Mensagem selecionada</p><h2 class="title" id="current-title">Epístola aos Hebreus (01)</h2><p class="artist" id="current-artist">Bp. Renato Suhett</p><audio id="player" controls controlslist="nodownload" preload="metadata" aria-label="Reprodutor de mensagens" src="hebreus-01.mp3">Seu navegador não suporta reprodução de áudio.</audio><p id="notice" role="status" aria-live="polite">Selecione reproduzir para começar.</p><div class="controls"><button id="prev" type="button" disabled>‹ Anterior</button><button id="next" type="button" disabled>Próxima ›</button></div><p class="list-title">MENSAGENS E CANÇÕES</p><div id="playlist"></div><noscript>Ative o JavaScript para acessar a lista de reprodução. O primeiro áudio está disponível no player.</noscript><p class="footnote">Ouça no seu tempo. Novas mensagens do acervo serão acrescentadas à programação.</p></section><figure class="portrait"><img src="bispo-renato.jpg" alt="Recriação ilustrativa do Bispo Renato Suhett em um estúdio de rádio, com Bíblia aberta e microfone"><figcaption><strong>Bp. Renato Suhett</strong>Imagem ilustrativa recriada com IA • Áudio do acervo original</figcaption></figure></section>
+<section id="ouvinte-area" aria-label="Participação dos ouvintes">
+  <section class="panel ouvinte-card" aria-labelledby="ouvinte-titulo">
+    <h2 id="ouvinte-titulo">💬 ESPAÇO DO OUVINTE</h2>
+    <p>Sua opinião é muito importante para nós! Deixe seu comentário ou sugestão sobre a programação da Rádio Nossa Voz.</p>
+    <form id="ouvinte-form" action="https://formspree.io/f/xnpvplpn" method="POST" target="_blank" rel="noopener" aria-describedby="ouvinte-privacidade">
+      <label for="ouvinte-nome">Nome ou apelido (opcional)</label>
+      <input id="ouvinte-nome" name="nome" type="text" maxlength="60" placeholder="Como podemos chamar você?" autocomplete="off">
+      <label for="ouvinte-assunto">Assunto</label>
+      <select id="ouvinte-assunto" name="assunto"><option>Comentário sobre a programação</option><option>Sugestão para a programação</option></select>
+      <label for="ouvinte-msg">Sua mensagem</label>
+      <textarea id="ouvinte-msg" name="message" required maxlength="600" placeholder="Escreva aqui seu comentário ou sugestão..."></textarea>
+      <div class="ouvinte-emojis" aria-label="Inserir emojis" hidden>
+        <button type="button" aria-label="Inserir sorriso">😊</button><button type="button" aria-label="Inserir coração">❤️</button><button type="button" aria-label="Inserir mãos juntas">🙏</button><button type="button" aria-label="Inserir aplausos">👏</button><button type="button" aria-label="Inserir mãos levantadas">🙌</button><button type="button" aria-label="Inserir notas musicais">🎶</button><button type="button" aria-label="Inserir polegar positivo">👍</button><button type="button" aria-label="Inserir coração azul">💙</button><button type="button" aria-label="Inserir pomba">🕊️</button><button type="button" aria-label="Inserir brilho">✨</button>
+      </div>
+      <p class="ouvinte-note">Até 600 caracteres. Não envie links, pedidos de oração, dados de saúde, informações religiosas pessoais, documentos, dados bancários ou outras informações pessoais sensíveis. Envie apenas sua opinião sobre a programação.</p>
+      <label class="ouvinte-consent"><input type="checkbox" name="autorizacao_publicacao" value="Sim"><span>Autorizo a publicação do meu comentário e do nome ou apelido informado (se houver) no Mural dos Ouvintes, após aprovação. Se não marcar, a mensagem permanecerá privada.</span></label>
+      <label class="ouvinte-consent"><input type="checkbox" name="ciencia_privacidade" value="Sim" required><span>Li o aviso de privacidade abaixo e concordo com o envio para análise.</span></label>
+      <div class="ouvinte-hp" aria-hidden="true"><label>Não preencher<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <button class="ouvinte-send" type="submit">ENVIAR MENSAGEM</button>
+      <p id="ouvinte-aviso" role="status" aria-live="polite" class="ouvinte-note">A confirmação de envio e a verificação antirrobô poderão abrir em outra aba, sem interromper o player desta página.</p>
+      <p id="ouvinte-privacidade" class="ouvinte-note">As mensagens são encaminhadas pelo Formspree à administração da rádio para análise; não são publicadas automaticamente. O serviço pode processar os dados fora do Brasil. Consulte a <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">política de privacidade do Formspree</a>. Para solicitar a retirada de uma publicação, utilize o formulário sem informar dados sensíveis.</p>
+    </form>
+  </section>
+  <section class="panel ouvinte-card" aria-labelledby="mural-titulo">
+    <h2 id="mural-titulo">💙 MURAL DOS OUVINTES</h2>
+    <p>Um espaço dedicado à participação dos nossos ouvintes. Somente comentários autorizados e previamente aprovados pela administração serão exibidos aqui.</p>
+    <div id="mural-publicacoes">
+      <!-- MURAL: inserir somente mensagens aprovadas, como texto HTML escapado, sem links, dados sensíveis ou código de terceiros. Remover o aviso inicial ao publicar a primeira mensagem. Nunca colar HTML recebido de ouvintes. -->
+      <div class="mural-vazio">Em breve, os primeiros comentários aprovados aparecerão aqui. Obrigado por sua audiência!</div>
+    </div>
+  </section>
+</section>
 <footer><h2>IGREJA AMOR E FÉ</h2><address>SEDE: R. SARATININGA, Nº 305<br>VILA NOVA CACHOEIRINHA – S.P.</address><p class="meeting">REUNIÕES: DOMINGOS, ÀS</p><div class="times"><span>07:00h</span><span>09:30h</span><span>18:00h</span></div><p class="small">Rádio Nossa Voz • Mensagens sob demanda </p></footer></main>
 <div style="text-align:center;padding:18px;color:#edcb8c;">
 <img src="https://hits.sh/criacoesemgeral.github.io/radio-nossa-voz.svg?view=total&amp;style=for-the-badge&amp;label=VISITAS&amp;color=8b6914&amp;labelColor=1b2a40" alt="Contador de visitas" style="height:30px;">
@@ -20,4 +78,29 @@
 </div>
 <script src="programacao.js"></script><script>
 (()=>{const tracks=window.PROGRAMACAO||[{titulo:'Epístola aos Hebreus (01)',autor:'Bp. Renato Suhett',arquivo:'hebreus-01.mp3'}];const audio=document.getElementById('player'),list=document.getElementById('playlist'),title=document.getElementById('current-title'),artist=document.getElementById('current-artist'),notice=document.getElementById('notice'),prev=document.getElementById('prev'),next=document.getElementById('next');let current=0;function play(){audio.play().catch(()=>{notice.textContent='Pressione reproduzir para ouvir.'})}function select(i,start=false){if(i<0||i>=tracks.length)return;const t=tracks[i];if(i!==current||audio.getAttribute('src')!==t.arquivo){audio.src=t.arquivo;audio.load()}current=i;title.textContent=t.titulo;artist.textContent=t.autor;prev.disabled=i===0;next.disabled=i===tracks.length-1;[...list.children].forEach((b,n)=>b.setAttribute('aria-current',String(n===i)));notice.textContent='Mensagem selecionada.';if(start)play()}tracks.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='track';const n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');const detail=document.createElement('span');const a=document.createElement('span');a.className='track-name';a.textContent=t.titulo;const s=document.createElement('span');s.className='track-artist';s.textContent=t.autor;detail.append(a,s);b.append(n,detail);b.addEventListener('click',()=>select(i,true));list.append(b)});prev.onclick=()=>select(current-1,true);next.onclick=()=>select(current+1,true);audio.addEventListener('playing',()=>notice.textContent='Em reprodução');audio.addEventListener('pause',()=>{if(!audio.ended)notice.textContent='Reprodução pausada.'});audio.addEventListener('ended',()=>{if(current+1<tracks.length)select(current+1,true);else notice.textContent='Fim da programação disponível.'});audio.addEventListener('error',()=>notice.textContent='Não foi possível carregar o áudio. Tente novamente.');select(0)})();
-</script></body></html>
+</script><script id="ouvinte-script">
+(()=>{
+  const form=document.getElementById('ouvinte-form');
+  const msg=document.getElementById('ouvinte-msg');
+  const nome=document.getElementById('ouvinte-nome');
+  const aviso=document.getElementById('ouvinte-aviso');
+  const emojis=form.querySelector('.ouvinte-emojis');
+  const link=/(?:https?\s*:\s*\/\/|www\.|[\w.-]+\.(?:com|org|net|br|io|gov|edu|info|xyz|app|me|co|ly)(?:\b|\/))/iu;
+  function validar(){
+    nome.setCustomValidity(link.test(nome.value)?'Não inclua links no nome.':'');
+    msg.setCustomValidity(!msg.value.trim()&&msg.value.length?'Escreva uma mensagem.':link.test(msg.value)?'Por segurança, retire os links da mensagem.':'');
+  }
+  emojis.hidden=false;
+  emojis.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const a=msg.selectionStart,z=msg.selectionEnd,emoji=b.textContent;
+    if(msg.value.length-(z-a)+emoji.length>msg.maxLength)return;
+    msg.setRangeText(emoji,a,z,'end');msg.focus();validar();
+  }));
+  msg.addEventListener('input',validar);nome.addEventListener('input',validar);
+  form.addEventListener('submit',e=>{
+    validar();if(!form.reportValidity()){e.preventDefault();return;}
+    aviso.textContent='Conclua a verificação e confira o resultado na aba do Formspree. Envie apenas uma vez. O player permanece nesta página.';
+  });
+})();
+</script>
+</body></html>
