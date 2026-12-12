@@ -35,6 +35,7 @@
 #ouvinte-area .mural-item{border:1px solid var(--line);border-radius:10px;background:#142238;padding:15px;margin:12px 0 0;overflow-wrap:anywhere}
 #ouvinte-area .mural-item strong{display:block;color:var(--gold);margin-bottom:5px}
 #ouvinte-area .mural-item p{color:var(--fg);margin:0;white-space:pre-wrap}
+#ouvinte-area .mural-item time{display:block;color:var(--muted);font-size:.76rem;margin:0 0 9px}
 #ouvinte-area .mural-vazio{padding:18px 14px;border:1px dashed var(--line);border-radius:10px;text-align:center;margin:15px 0 0;color:var(--muted);font-size:.88rem}
 #ouvinte-area .ouvinte-hp{display:none}
 @media(max-width:700px){#ouvinte-area{grid-template-columns:1fr;gap:15px;margin:19px 0}}
@@ -67,7 +68,7 @@
     <h2 id="mural-titulo">💙 MURAL DOS OUVINTES</h2>
     <p>Comentários dos ouvintes, publicados com autorização e aprovação prévia.</p>
     <div id="mural-publicacoes">
-      <!-- MURAL: inserir somente mensagens aprovadas, como texto HTML escapado, sem links, dados sensíveis ou código de terceiros. Remover o aviso inicial ao publicar a primeira mensagem. Nunca colar HTML recebido de ouvintes. -->
+      <!-- Comentários aprovados: editar exclusivamente mural.js. -->
       <div class="mural-vazio">Seja um dos primeiros a participar! 💙</div>
     </div>
   </section>
@@ -102,6 +103,27 @@
     validar();if(!form.reportValidity()){e.preventDefault();return;}
     aviso.textContent='Confira a confirmação na outra aba. Envie apenas uma vez.';
   });
+})();
+</script>
+<script src="mural.js"></script><script id="mural-render">
+(()=>{
+  const mural=document.getElementById('mural-publicacoes');
+  const lista=Array.isArray(window.MURAL)?window.MURAL:[];
+  const cards=document.createDocumentFragment();
+  let count=0;
+  for(const item of lista){
+    if(!item||typeof item.mensagem!=='string'||!item.mensagem.trim())continue;
+    const card=document.createElement('article');card.className='mural-item';
+    const nome=document.createElement('strong');nome.textContent=typeof item.nome==='string'&&item.nome.trim()?item.nome:'Ouvinte da rádio';
+    const msg=document.createElement('p');msg.textContent=item.mensagem;
+    card.append(nome);
+    if(typeof item.data==='string'&&/^\d{2}\/\d{2}\/\d{4}$/.test(item.data)){
+      const date=document.createElement('time');date.textContent=item.data;
+      const [d,m,y]=item.data.split('/');date.dateTime=`${y}-${m}-${d}`;card.append(date);
+    }
+    card.append(msg);cards.append(card);count++;
+  }
+  if(count)mural.replaceChildren(cards);
 })();
 </script>
 </body></html>
