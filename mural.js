@@ -9,5 +9,10 @@ window.MURAL = [
     "nome": "BISPO LUIZ CARLOS",
     "data": "12/12/2026",
     "mensagem": "Parabenizo ao nosso bispo primaz pelo grande trabalho que está sendo realizado na rádio Nossa Voz, e jamais poderia deixar de agradecer a Deus pela vida de cada membro da nossa IAF, que tem contribuído com suas ofertas de amor, para a divulgação desta Graça maravilhosa.\n👏👏👏👏👏\nUm forte abraço a todos!"
+  },
+  {
+    "nome": "RILDO DE ANCHIETA",
+    "data": "15/12/2026",
+    "mensagem": "Melhor presente que eu pudi ganhar neste fim de ano foi ter de volta as canções e pregações do nosso bispo Renato ...\nNão consigo parar de ouvir e aprender desse grande conhecimento que é a graça de Deus revelada na voz do bispo Renato...\nPARABÉNS QUE FEZ ESSE OTIMO TRABALHO.\n🙏🙏🙏🙏🙏🙏🙏🙏"
   }
 ];
