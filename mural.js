@@ -16,3 +16,8 @@ window.MURAL = [
     "mensagem": "Melhor presente que eu pudi ganhar neste fim de ano foi ter de volta as canções e pregações do nosso bispo Renato ...\nNão consigo parar de ouvir e aprender desse grande conhecimento que é a graça de Deus revelada na voz do bispo Renato...\nPARABÉNS QUE FEZ ESSE OTIMO TRABALHO.\n🙏🙏🙏🙏🙏🙏🙏🙏"
   }
 ];
+window.MURAL.push({
+  "nome": "ZENILTON MAIORANO",
+  "data": "16/12/2026",
+  "mensagem": "Maravilha, maravilha de Deus a programação da Rádio Nossa Voz! É com muita alegria que compartilho com todos da minha família, vizinhos e amigos de trabalho o link, e assim acessarem e darem ouvidos à estas pérolas com o nosso Bispo Renato Suhett e seus discípulos! Gratidão, oh Deus! Em nome do Senhor Jesus Cristo! Amém! ❤️🙏🙌😊"
+});
