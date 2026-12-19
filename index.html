@@ -49,7 +49,31 @@
 #boas-festas p{font-size:.78rem;color:var(--muted);margin:7px 0 0}
 @media(max-width:700px){.radio-lateral{width:100%;max-width:500px;justify-self:center;gap:15px}#boas-festas .boas-festas-controles{padding:12px}}
 </style>
+<style id="destaques-estilo">
+#destaques{margin:22px 0 0;padding:17px 19px;background:linear-gradient(150deg,#243449,#18273b);border:1px solid #877350;border-radius:16px}
+#destaques[hidden]{display:none}
+.destaques-cabecalho{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:0 0 11px}
+#destaques-titulo{color:var(--gold);font-size:clamp(1.05rem,2.4vw,1.3rem);letter-spacing:.02em;line-height:1.3;margin:0}
+#destaques-data{font-size:.78rem;color:var(--muted)}
+#destaques-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.destaque{min-width:0;width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--fg);background:#142238}
+.destaque:hover,.destaque[aria-current=true]{border-color:var(--gold);background:#2c3542}
+.destaque-play{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#142238;font-size:.82rem;padding-left:2px}
+.destaque-info{min-width:0;display:block}
+.destaque-tipo{display:block;color:var(--gold);font-size:.72rem;font-weight:700;line-height:1.25;margin-bottom:3px}
+.destaque-nome{display:block;font-size:.92rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.destaque-autor{display:block;color:var(--muted);font-size:.77rem;margin-top:3px}
+.destaques-rodape{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:9px 0 0;font-size:.8rem;color:var(--muted)}
+#destaques-inicio{border:0;background:transparent;color:var(--gold);font-size:.82rem;font-weight:700;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+#destaques :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){#destaques{margin:16px 0 0;padding:13px}#destaques-lista{grid-template-columns:1fr;gap:7px}.destaque{padding:9px 11px}.destaques-rodape{align-items:flex-start;flex-direction:column;gap:2px}}
+</style>
 </head><body><main><header><svg class="radio-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="17" width="38" height="25" rx="5"/><path d="m9 17 29-12M25 26h12M25 33h12"/><circle cx="15" cy="29" r="5"/></svg><h1>RÁDIO NOSSA VOZ</h1><p>A EMISSORA OFICIAL DA IGREJA AMOR E FÉ</p><p class="ministry">MINISTÉRIO BP. RENATO SUHETT</p></header>
+<section id="destaques" aria-labelledby="destaques-titulo" hidden>
+  <div class="destaques-cabecalho"><h2 id="destaques-titulo">NOVIDADES NA PROGRAMAÇÃO</h2><time id="destaques-data"></time></div>
+  <div id="destaques-lista"></div>
+  <div class="destaques-rodape"><span>Escolha um destaque para ouvir no player da rádio.</span><button id="destaques-inicio" type="button">Ouvir desde o início</button></div>
+</section>
 <section class="layout" aria-label="Rádio e programação"><section class="panel"><p class="eyebrow">PROGRAMAÇÃO • ACERVO</p><p class="status">Mensagem selecionada</p><h2 class="title" id="current-title">Epístola aos Hebreus (01)</h2><p class="artist" id="current-artist">Bp. Renato Suhett</p><audio id="player" controls controlslist="nodownload" preload="metadata" aria-label="Reprodutor de mensagens" src="hebreus-01.mp3">Seu navegador não suporta reprodução de áudio.</audio><p id="notice" role="status" aria-live="polite">Selecione reproduzir para começar.</p><div class="controls"><button id="prev" type="button" disabled>‹ Anterior</button><button id="next" type="button" disabled>Próxima ›</button></div><p class="list-title">MENSAGENS E CANÇÕES</p><div id="playlist"></div><noscript>Ative o JavaScript para acessar a lista de reprodução. O primeiro áudio está disponível no player.</noscript><p class="footnote">Ouça no seu tempo. Novas mensagens do acervo serão acrescentadas à programação.</p></section><div class="radio-lateral"><figure class="portrait"><img src="bispo-renato.jpg" alt="Recriação ilustrativa do Bispo Renato Suhett em um estúdio de rádio, com Bíblia aberta e microfone"><figcaption><strong>Bp. Renato Suhett</strong>Imagem ilustrativa recriada com IA • Áudio do acervo original</figcaption></figure>
 <!-- Especial temporário de Natal e Ano Novo; independente da programação principal. -->
 <section id="boas-festas" class="panel" aria-labelledby="boas-festas-titulo">
@@ -100,7 +124,50 @@
 <p style="font-size:13px;">Obrigado por sua audiência!</p>
 </div>
 <script src="programacao.js"></script><script>
-(()=>{const tracks=window.PROGRAMACAO||[{titulo:'Epístola aos Hebreus (01)',autor:'Bp. Renato Suhett',arquivo:'hebreus-01.mp3'}];const audio=document.getElementById('player'),list=document.getElementById('playlist'),title=document.getElementById('current-title'),artist=document.getElementById('current-artist'),notice=document.getElementById('notice'),prev=document.getElementById('prev'),next=document.getElementById('next');let current=0;function play(){audio.play().catch(()=>{notice.textContent='Pressione reproduzir para ouvir.'})}function select(i,start=false){if(i<0||i>=tracks.length)return;const t=tracks[i];if(i!==current||audio.getAttribute('src')!==t.arquivo){audio.src=t.arquivo;audio.load()}current=i;title.textContent=t.titulo;artist.textContent=t.autor;prev.disabled=i===0;next.disabled=i===tracks.length-1;[...list.children].forEach((b,n)=>b.setAttribute('aria-current',String(n===i)));notice.textContent='Mensagem selecionada.';if(start)play()}tracks.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='track';const n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');const detail=document.createElement('span');const a=document.createElement('span');a.className='track-name';a.textContent=t.titulo;const s=document.createElement('span');s.className='track-artist';s.textContent=t.autor;detail.append(a,s);b.append(n,detail);b.addEventListener('click',()=>select(i,true));list.append(b)});prev.onclick=()=>select(current-1,true);next.onclick=()=>select(current+1,true);audio.addEventListener('playing',()=>notice.textContent='Em reprodução');audio.addEventListener('pause',()=>{if(!audio.ended)notice.textContent='Reprodução pausada.'});audio.addEventListener('ended',()=>{if(current+1<tracks.length)select(current+1,true);else notice.textContent='Fim da programação disponível.'});audio.addEventListener('error',()=>notice.textContent='Não foi possível carregar o áudio. Tente novamente.');select(0)})();
+(()=>{const tracks=window.PROGRAMACAO||[{titulo:'Epístola aos Hebreus (01)',autor:'Bp. Renato Suhett',arquivo:'hebreus-01.mp3'}];const audio=document.getElementById('player'),list=document.getElementById('playlist'),title=document.getElementById('current-title'),artist=document.getElementById('current-artist'),notice=document.getElementById('notice'),prev=document.getElementById('prev'),next=document.getElementById('next');let current=0;function play(){audio.play().catch(()=>{notice.textContent='Pressione reproduzir para ouvir.'})}function select(i,start=false){if(i<0||i>=tracks.length)return;const t=tracks[i];if(i!==current||audio.getAttribute('src')!==t.arquivo){audio.src=t.arquivo;audio.load()}current=i;title.textContent=t.titulo;artist.textContent=t.autor;prev.disabled=i===0;next.disabled=i===tracks.length-1;[...list.children].forEach((b,n)=>b.setAttribute('aria-current',String(n===i)));atualizarDestaques(i);notice.textContent='Mensagem selecionada.';if(start)play()}tracks.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='track';const n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');const detail=document.createElement('span');const a=document.createElement('span');a.className='track-name';a.textContent=t.titulo;const s=document.createElement('span');s.className='track-artist';s.textContent=t.autor;detail.append(a,s);b.append(n,detail);b.addEventListener('click',()=>select(i,true));list.append(b)});prev.onclick=()=>select(current-1,true);next.onclick=()=>select(current+1,true);audio.addEventListener('playing',()=>notice.textContent='Em reprodução');audio.addEventListener('pause',()=>{if(!audio.ended)notice.textContent='Reprodução pausada.'});audio.addEventListener('ended',()=>{if(current+1<tracks.length)select(current+1,true);else notice.textContent='Fim da programação disponível.'});audio.addEventListener('error',()=>notice.textContent='Não foi possível carregar o áudio. Tente novamente.');
+
+// Destaques são atalhos da mesma programação, nunca players extras.
+// Agrupar pela data de publicação/reintegração, não pela posição da faixa.
+const destaques=tracks.map((t,i)=>({t,i,d:t.destaque}))
+  .filter(({d})=>d&&typeof d.data==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.data)&&typeof d.rotulo==='string'&&d.rotulo.trim())
+  .sort((a,b)=>b.d.data.localeCompare(a.d.data)||(a.d.ordem??99)-(b.d.ordem??99)||a.i-b.i);
+const escolhidos=destaques.slice(0,3);
+const botoesDestaque=[];
+const areaDestaques=document.getElementById('destaques');
+const listaDestaques=document.getElementById('destaques-lista');
+function ouvirDestaque(i){
+  select(i,true);
+  const rect=audio.getBoundingClientRect();
+  if(rect.top<0||rect.bottom>window.innerHeight){
+    audio.focus({preventScroll:true});
+    audio.scrollIntoView({block:'center',behavior:'instant'});
+  }
+}
+function atualizarDestaques(i){
+  botoesDestaque.forEach(({b,indice})=>b.setAttribute('aria-current',String(indice===i)));
+}
+if(escolhidos.length){
+  const data=escolhidos[0].d.data;
+  const [ano,mes,dia]=data.split('-');
+  const dataEl=document.getElementById('destaques-data');
+  dataEl.dateTime=data;
+  dataEl.textContent='Atualização de '+dia+'/'+mes+'/'+ano;
+  escolhidos.forEach(({t,i,d})=>{
+    const b=document.createElement('button');b.type='button';b.className='destaque';
+    b.setAttribute('aria-label','Ouvir '+t.titulo+' — '+t.autor);
+    const playIcon=document.createElement('span');playIcon.className='destaque-play';playIcon.textContent='▶';playIcon.setAttribute('aria-hidden','true');
+    const info=document.createElement('span');info.className='destaque-info';
+    const tipo=document.createElement('span');tipo.className='destaque-tipo';tipo.textContent=d.rotulo;
+    const nome=document.createElement('span');nome.className='destaque-nome';nome.textContent=t.titulo;
+    const autor=document.createElement('span');autor.className='destaque-autor';autor.textContent=t.autor;
+    info.append(tipo,nome,autor);b.append(playIcon,info);
+    b.addEventListener('click',()=>ouvirDestaque(i));listaDestaques.append(b);
+    botoesDestaque.push({b,indice:i});
+  });
+  document.getElementById('destaques-inicio').addEventListener('click',()=>ouvirDestaque(0));
+  areaDestaques.hidden=false;
+}
+select(0)})();
 </script><script id="ouvinte-script">
 (()=>{
   const form=document.getElementById('ouvinte-form');
