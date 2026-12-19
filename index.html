@@ -68,13 +68,21 @@
 #destaques :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:700px){#destaques{margin:16px 0 0;padding:13px}#destaques-lista{grid-template-columns:1fr;gap:7px}.destaque{padding:9px 11px}.destaques-rodape{align-items:flex-start;flex-direction:column;gap:2px}}
 </style>
+<style id="ajuste-mobile">
+.destaque-ouvir{display:none}
+@media(max-width:700px){
+  .destaque-ouvir{display:inline-block;color:#142238;background:var(--gold);border-radius:6px;font-size:.72rem;font-weight:800;letter-spacing:.025em;line-height:1.3;padding:4px 8px;margin-top:5px}
+  #programacao-integral.panel{min-width:0}
+  #programacao-integral.panel .list-title{border-top:0;padding-top:0}
+}
+</style>
 </head><body><main><header><svg class="radio-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="17" width="38" height="25" rx="5"/><path d="m9 17 29-12M25 26h12M25 33h12"/><circle cx="15" cy="29" r="5"/></svg><h1>RÁDIO NOSSA VOZ</h1><p>A EMISSORA OFICIAL DA IGREJA AMOR E FÉ</p><p class="ministry">MINISTÉRIO BP. RENATO SUHETT</p></header>
 <section id="destaques" aria-labelledby="destaques-titulo" hidden>
   <div class="destaques-cabecalho"><h2 id="destaques-titulo">NOVIDADES NA PROGRAMAÇÃO</h2><time id="destaques-data"></time></div>
   <div id="destaques-lista"></div>
   <div class="destaques-rodape"><span>Escolha um destaque para ouvir no player da rádio.</span><button id="destaques-inicio" type="button">Ouvir desde o início</button></div>
 </section>
-<section class="layout" aria-label="Rádio e programação"><section class="panel"><p class="eyebrow">PROGRAMAÇÃO • ACERVO</p><p class="status">Mensagem selecionada</p><h2 class="title" id="current-title">Epístola aos Hebreus (01)</h2><p class="artist" id="current-artist">Bp. Renato Suhett</p><audio id="player" controls controlslist="nodownload" preload="metadata" aria-label="Reprodutor de mensagens" src="hebreus-01.mp3">Seu navegador não suporta reprodução de áudio.</audio><p id="notice" role="status" aria-live="polite">Selecione reproduzir para começar.</p><div class="controls"><button id="prev" type="button" disabled>‹ Anterior</button><button id="next" type="button" disabled>Próxima ›</button></div><p class="list-title">MENSAGENS E CANÇÕES</p><div id="playlist"></div><noscript>Ative o JavaScript para acessar a lista de reprodução. O primeiro áudio está disponível no player.</noscript><p class="footnote">Ouça no seu tempo. Novas mensagens do acervo serão acrescentadas à programação.</p></section><div class="radio-lateral"><figure class="portrait"><img src="bispo-renato.jpg" alt="Recriação ilustrativa do Bispo Renato Suhett em um estúdio de rádio, com Bíblia aberta e microfone"><figcaption><strong>Bp. Renato Suhett</strong>Imagem ilustrativa recriada com IA • Áudio do acervo original</figcaption></figure>
+<section class="layout" id="radio-layout" aria-label="Rádio e programação"><section class="panel" id="programacao-principal"><p class="eyebrow">PROGRAMAÇÃO • ACERVO</p><p class="status">Mensagem selecionada</p><h2 class="title" id="current-title">Epístola aos Hebreus (01)</h2><p class="artist" id="current-artist">Bp. Renato Suhett</p><audio id="player" controls controlslist="nodownload" preload="metadata" aria-label="Reprodutor de mensagens" src="hebreus-01.mp3">Seu navegador não suporta reprodução de áudio.</audio><p id="notice" role="status" aria-live="polite">Selecione reproduzir para começar.</p><div class="controls"><button id="prev" type="button" disabled>‹ Anterior</button><button id="next" type="button" disabled>Próxima ›</button></div><div id="programacao-integral"><p class="list-title">MENSAGENS E CANÇÕES</p><div id="playlist"></div><noscript>Ative o JavaScript para acessar a lista de reprodução. O primeiro áudio está disponível no player.</noscript><p class="footnote">Ouça no seu tempo. Novas mensagens do acervo serão acrescentadas à programação.</p></div></section><div class="radio-lateral"><figure class="portrait"><img src="bispo-renato.jpg" alt="Recriação ilustrativa do Bispo Renato Suhett em um estúdio de rádio, com Bíblia aberta e microfone"><figcaption><strong>Bp. Renato Suhett</strong>Imagem ilustrativa recriada com IA • Áudio do acervo original</figcaption></figure>
 <!-- Especial temporário de Natal e Ano Novo; independente da programação principal. -->
 <section id="boas-festas" class="panel" aria-labelledby="boas-festas-titulo">
   <img class="boas-festas-arte" src="boas-festas-radio-nossa-voz-2027.jpg" width="1536" height="1024" loading="lazy" alt="Feliz Natal! E um abençoado 2027! A Rádio Nossa Voz deseja a você e à sua família um tempo de paz, esperança e o amor de Deus. A emissora oficial da Igreja Amor e Fé.">
@@ -160,7 +168,8 @@ if(escolhidos.length){
     const tipo=document.createElement('span');tipo.className='destaque-tipo';tipo.textContent=d.rotulo;
     const nome=document.createElement('span');nome.className='destaque-nome';nome.textContent=t.titulo;
     const autor=document.createElement('span');autor.className='destaque-autor';autor.textContent=t.autor;
-    info.append(tipo,nome,autor);b.append(playIcon,info);
+    const ouvir=document.createElement('span');ouvir.className='destaque-ouvir';ouvir.textContent='OUVIR AGORA';
+    info.append(tipo,nome,autor,ouvir);b.append(playIcon,info);
     b.addEventListener('click',()=>ouvirDestaque(i));listaDestaques.append(b);
     botoesDestaque.push({b,indice:i});
   });
@@ -225,6 +234,28 @@ select(0)})();
   natal.addEventListener('play',()=>{if(!natal.paused&&!radio.paused)radio.pause();});
   natal.addEventListener('playing',()=>{aviso.hidden=true;});
   natal.addEventListener('error',()=>{aviso.textContent='Não foi possível carregar a mensagem. Tente novamente.';aviso.hidden=false;});
+})();
+</script>
+<script id="ordem-mobile">
+(()=>{
+  const layout=document.getElementById('radio-layout');
+  const principal=document.getElementById('programacao-principal');
+  const acervo=document.getElementById('programacao-integral');
+  if(!layout||!principal||!acervo||!window.matchMedia)return;
+  const tela=window.matchMedia('(max-width:700px)');
+  function ajustar(){
+    if(tela.matches){
+      // Mover apenas a lista, não os players nem seus estados.
+      if(acervo.parentElement!==layout)layout.append(acervo);
+      acervo.classList.add('panel');
+    }else{
+      if(acervo.parentElement!==principal)principal.append(acervo);
+      acervo.classList.remove('panel');
+    }
+  }
+  ajustar();
+  if(tela.addEventListener)tela.addEventListener('change',ajustar);
+  else if(tela.addListener)tela.addListener(ajustar);
 })();
 </script>
 </body></html>
