@@ -21,3 +21,8 @@ window.MURAL.push({
   "data": "16/12/2026",
   "mensagem": "Maravilha, maravilha de Deus a programação da Rádio Nossa Voz! É com muita alegria que compartilho com todos da minha família, vizinhos e amigos de trabalho o link, e assim acessarem e darem ouvidos à estas pérolas com o nosso Bispo Renato Suhett e seus discípulos! Gratidão, oh Deus! Em nome do Senhor Jesus Cristo! Amém! ❤️🙏🙌😊"
 });
+window.MURAL.push({
+  "nome": "RICARDO",
+  "data": "19/12/2026",
+  "mensagem": "Olá, Rádio Nossa Voz! É uma alegria escutar novamente as mensagens que tanto edificam nossa vida. Sinto-me feliz por ouvir esses estudos que tanto nos edificam, nos esclarecem, retiram o véu que a religião nos pôs e nos fazem entender a Palavra de Deus. 🙏"
+});
