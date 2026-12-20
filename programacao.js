@@ -29,5 +29,6 @@ window.PROGRAMACAO = [
   { titulo: "Vinheta - Momento musical", autor: "Rádio Nossa Voz", arquivo: "vinheta-momento-musical.mp3" },
   { titulo: "A Resposta", autor: "Bp. Renato Suhett", arquivo: "a-resposta-renato-suhett.mp3" },
   { titulo: "Meu Jesus", autor: "Bp. Gerson Cardozo", arquivo: "meu-jesus-gerson-cardozo.mp3" },
-  { titulo: "Felicidade", autor: "Bp. Renato Suhett", arquivo: "felicidade-renato-suhett.mp3" }
+  { titulo: "Felicidade", autor: "Bp. Renato Suhett", arquivo: "felicidade-renato-suhett.mp3" },
+  { titulo: "O Cidadão dos Céus", autor: "Pastora Lúcia Suhett", arquivo: "o-cidadao-dos-ceus-pastora-lucia-suhett.mp3", destaque: { data: "2026-12-20", rotulo: "Nova mensagem", ordem: 1 } }
 ];
