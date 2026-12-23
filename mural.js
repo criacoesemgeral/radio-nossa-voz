@@ -26,3 +26,13 @@ window.MURAL.push({
   "data": "19/12/2026",
   "mensagem": "Olá, Rádio Nossa Voz! É uma alegria escutar novamente as mensagens que tanto edificam nossa vida. Sinto-me feliz por ouvir esses estudos que tanto nos edificam, nos esclarecem, retiram o véu que a religião nos pôs e nos fazem entender a Palavra de Deus. 🙏"
 });
+window.MURAL.push({
+  "nome": "SÁLVIO LUANDRINI",
+  "data": "23/12/2026",
+  "mensagem": "Congratulo toda a nossa família da Igreja Amor e Fé. Sou parte dela e só tenho que dar Graças ao Senhor Jesus Cristo por este veículo de comunicação que tem nos trazido a Graça e o Amor de Deus com a reprodução de mensagens e canções que só tendem a nos edificar. Que esta programação alcance o coração de muitos e muitos pelo Brasil afora e liberte todas as mentes reféns do sistema religioso tradicional evangélico. Cruel e corrupto de entendimento. Amém! 🙏❤️😊"
+});
+window.MURAL.push({
+  "nome": "MAYARA VELUDINESCO",
+  "data": "23/12/2026",
+  "mensagem": "Deixo aqui meus sinceros votos de Feliz Natal e um Ano de 2027 preenchido pelo conhecimento pleno das Verdades que Libertam a todos os membros da IAF, assim como aos ouvintes deste Portal de edificação, Amor e Fé! Não me canso de ouvir. Está simplesmente sensacional! Gratidão Senhor, por tudo quando aprendi ao longo de 2026! E com certeza muito mais virá por aí para o nosso crescimento espiritual! Glórias e Glórias ao Senhor! ❤️👏✨"
+});
