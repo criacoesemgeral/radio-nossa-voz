@@ -11,6 +11,7 @@ window.PROGRAMACAO = [
   { titulo: "Meu Jesus", autor: "Bp. Gerson Cardozo", arquivo: "meu-jesus-gerson-cardozo.mp3" },
   { titulo: "A Resposta", autor: "Bp. Renato Suhett", arquivo: "a-resposta-renato-suhett.mp3" },
   { titulo: "Felicidade", autor: "Bp. Renato Suhett", arquivo: "felicidade-renato-suhett.mp3" },
+  { titulo: "Adoração a Deus - Falsa e Verdadeira", autor: "Pastora Lúcia Suhett", arquivo: "adoracao-a-deus-falsa-e-verdadeira-pastora-lucia-suhett.mp3", destaque: { data: "2026-12-27", rotulo: "Novo programa", ordem: 1 } },
   { titulo: "Epístola aos Hebreus (01)", autor: "Bp. Renato Suhett", arquivo: "hebreus-01.mp3" },
   { titulo: "Vinheta - Louvor ao Vivo", autor: "Rádio Nossa Voz", arquivo: "vinheta-louvor-ao-vivo.mp3" },
   { titulo: "Louvores ao Vivo (3 canções)", autor: "Bp. Renato Suhett", arquivo: "momento-musical-renato-suhett.mp3" },
