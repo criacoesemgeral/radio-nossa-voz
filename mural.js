@@ -1,4 +1,4 @@
-// Somente comentários autorizados e aprovados. Não incluir dados privados.
+﻿// Somente comentários autorizados e aprovados. Não incluir dados privados.
 window.MURAL = [
   {
     "nome": "RAFAEL PALHARIM",
@@ -35,4 +35,9 @@ window.MURAL.push({
   "nome": "MAYARA VELUDINESCO",
   "data": "23/12/2026",
   "mensagem": "Deixo aqui meus sinceros votos de Feliz Natal e um Ano de 2027 preenchido pelo conhecimento pleno das Verdades que Libertam a todos os membros da IAF, assim como aos ouvintes deste Portal de edificação, Amor e Fé! Não me canso de ouvir. Está simplesmente sensacional! Gratidão Senhor, por tudo quando aprendi ao longo de 2026! E com certeza muito mais virá por aí para o nosso crescimento espiritual! Glórias e Glórias ao Senhor! ❤️👏✨"
+});
+window.MURAL.push({
+  "nome": "KÁTIA REGINA",
+  "data": "25/12/2026",
+  "mensagem": "Estou adorando cada mensagem da Palavra de Deus, traduzida pelo Bispo do Amor, Renato Suhett. Essas mensagens são edificantes, são um alimento espiritual do qual precisamos. Essas mensagens mudam e transformam vidas. 🙏🏽"
 });
