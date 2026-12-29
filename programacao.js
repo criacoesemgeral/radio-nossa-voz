@@ -1,6 +1,6 @@
 window.PROGRAMACAO = [
   { titulo: "Vinheta de apresentação", autor: "Rádio Nossa Voz", arquivo: "vinheta-apresentacao.mp3" },
-  { titulo: "Noite escura da alma e o Renascimento - 20/12/2026", autor: "Bp. Renato Suhett", arquivo: "a-noite-escura-da-alma-e-o-renascimento-bp-renato-suhett.mp3", destaque: { data: "2026-12-22", rotulo: "Nova mensagem", ordem: 1 } },
+  { titulo: "Princípios de Deus - 27/12/2026 - 18:00 h", autor: "Bp. Renato Suhett", arquivo: "principios-de-deus-bp-renato-suhett-27-12-2026.mp3", destaque: { data: "2026-12-29", rotulo: "Mensagem de domingo", ordem: 1 } },
   { titulo: "Vinheta - Momento musical", autor: "Rádio Nossa Voz", arquivo: "vinheta-momento-musical.mp3" },
   { titulo: "Quando Te Encontrei", autor: "Bp. Renato Suhett", arquivo: "quando-te-encontrei-renato-suhett.mp3" },
   { titulo: "Não Fique Assim", autor: "Bp. Gerson Cardozo", arquivo: "clamo-a-ti-gerson-cardozo.mp3" },
@@ -11,6 +11,8 @@ window.PROGRAMACAO = [
   { titulo: "Meu Jesus", autor: "Bp. Gerson Cardozo", arquivo: "meu-jesus-gerson-cardozo.mp3" },
   { titulo: "A Resposta", autor: "Bp. Renato Suhett", arquivo: "a-resposta-renato-suhett.mp3" },
   { titulo: "Felicidade", autor: "Bp. Renato Suhett", arquivo: "felicidade-renato-suhett.mp3" },
+  { titulo: "Vinheta - Mensagem Bp. Renato Suhett", autor: "Rádio Nossa Voz", arquivo: "vinheta-o-bom-samaritano.mp3" },
+  { titulo: "Noite escura da alma e o Renascimento - 20/12/2026", autor: "Bp. Renato Suhett", arquivo: "a-noite-escura-da-alma-e-o-renascimento-bp-renato-suhett.mp3", destaque: { data: "2026-12-22", rotulo: "Nova mensagem", ordem: 1 } },
   { titulo: "Adoração a Deus - Falsa e Verdadeira", autor: "Pastora Lúcia Suhett", arquivo: "adoracao-a-deus-falsa-e-verdadeira-pastora-lucia-suhett.mp3", destaque: { data: "2026-12-27", rotulo: "Novo programa", ordem: 1 } },
   { titulo: "Epístola aos Hebreus (01)", autor: "Bp. Renato Suhett", arquivo: "hebreus-01.mp3" },
   { titulo: "Vinheta - Louvor ao Vivo", autor: "Rádio Nossa Voz", arquivo: "vinheta-louvor-ao-vivo.mp3" },
