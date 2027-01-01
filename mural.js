@@ -41,3 +41,8 @@ window.MURAL.push({
   "data": "25/12/2026",
   "mensagem": "Estou adorando cada mensagem da Palavra de Deus, traduzida pelo Bispo do Amor, Renato Suhett. Essas mensagens são edificantes, são um alimento espiritual do qual precisamos. Essas mensagens mudam e transformam vidas. 🙏🏽"
 });
+window.MURAL.push({
+  "nome": "RILDO DE ANCHIETA",
+  "data": "31/12/2026",
+  "mensagem": "Declaro que os ANJOS DE DEUS estarão MINISTRANDO a favor de todos os ABENÇOADOS que entenderam a VERDADEIRA GRAÇA DE DEUS NESTE NOVO ANO QUE SE INICIARÁ...\nANO DE PAZ DE MILAGRES E PROSPERIDADE PARA 2027.\n\nRILDO DE ANCHIETA RJ\n🙏❤️🙏🙌❤️🙌🕊️🕊️🕊️"
+});
